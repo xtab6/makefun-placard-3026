@@ -42,6 +42,9 @@ def main():
         print("entry must be a single line with no surrounding whitespace",
               file=sys.stderr)
         return 1
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in ENTRY):
+        print("entry must not contain control characters", file=sys.stderr)
+        return 1
     if ENTRY.count(".") != 1 or not ENTRY.endswith("."):
         print("entry must be exactly one sentence", file=sys.stderr)
         return 1
